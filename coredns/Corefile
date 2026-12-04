@@ -1,0 +1,26 @@
+# sluice - a default-deny DNS egress policy.
+#
+# Three outcomes, in priority order:
+#   1. approved destinations (allowed.corp) resolve to their real address
+#   2. known-bad domains are sinkholed to 0.0.0.0 (a dead end)
+#   3. everything else is refused with NXDOMAIN (default deny)
+
+allowed.corp {
+    file /etc/coredns/allowed.db
+    log
+    errors
+}
+
+. {
+    # Sinkhole: any name under a blocked domain -> 0.0.0.0
+    template IN ANY evil.example badguy.example malware.test {
+        rcode NOERROR
+        answer "{{ .Name }} 60 IN A 0.0.0.0"
+    }
+    # Default-deny everything not explicitly allowed or sinkholed
+    template ANY ANY {
+        rcode NXDOMAIN
+    }
+    log
+    errors
+}

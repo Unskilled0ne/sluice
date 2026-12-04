@@ -1,0 +1,7 @@
+$ORIGIN allowed.corp.
+$TTL 60
+@   IN SOA ns.allowed.corp. admin.allowed.corp. 1 60 60 60 60
+@   IN NS  ns.allowed.corp.
+ns  IN A   10.0.0.2
+api IN A   10.0.0.10
+updates IN A 10.0.0.20
